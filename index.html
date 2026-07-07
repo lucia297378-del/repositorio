@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Nuestro Evento</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fa;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        header {
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .btn-subir {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+        .btn-subir:hover {
+            background-color: #2980b9;
+        }
+        /* Grid de la Galería estilo mosaico */
+        .galeria-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        .foto-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .foto-card:hover {
+            transform: scale(1.03);
+        }
+        .foto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📸 Memorias de Nuestro Evento</h1>
+        <p style="margin-bottom: 15px;">Gracias por acompañarnos. Aquí puedes ver y compartir las fotos.</p>
+        <a href="TU_ENLACE_DE_ALBUM_AQUÍ" target="_blank" class="btn-subir">➕ Subir mis Fotos</a>
+    </header>
+
+    <div class="galeria-container" id="galeria">
+        <p>Cargando los momentos más felices...</p>
+    </div>
+
+    <script>
+        // Función para leer el JSON generado por Google Colab
+        async function cargarGaleria() {
+            const contenedor = document.getElementById('galeria');
+            try {
+                // Buscamos el archivo generado que contiene los links de las imágenes
+                const respuesta = await fetch('fotos.json');
+                const urlsFotos = await respuesta.json();
+                
+                if(urlsFotos.length === 0) {
+                    contenedor.innerHTML = "<p>¡Aún no hay fotos cargadas! Sé el primero en subir una.</p>";
+                    return;
+                }
+                
+                // Limpiar el contenedor
+                contenedor.innerHTML = '';
+                
+                // Renderizar cada foto en el HTML
+                urlsFotos.forEach(url => {
+                    const card = document.createElement('div');
+                    card.className = 'foto-card';
+                    card.innerHTML = `<img src="${url}" alt="Foto del evento" loading="lazy">`;
+                    contenedor.innerHTML += card.outerHTML;
+                });
+                
+            } catch (error) {
+                console.error("Error al cargar las fotos:", error);
+                contenedor.innerHTML = "<p>Por el momento no se pudieron cargar las fotos. Intenta más tarde.</p>";
+            }
+        }
+
+        // Ejecutar al cargar la página
+        cargarGaleria();
+    </script>
+</body>
+</html>
